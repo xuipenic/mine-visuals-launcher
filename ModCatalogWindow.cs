@@ -19,9 +19,12 @@ public sealed class ModCatalogWindow : Window
     private readonly TextBlock _status = new();
     private readonly Button _install = new();
 
-    public ModCatalogWindow(string gameDirectory)
+    private readonly string _gameVersion;
+
+    public ModCatalogWindow(string gameDirectory, string gameVersion)
     {
         _modsPath = Path.Combine(gameDirectory, "mods");
+        _gameVersion = gameVersion;
         Title = "Каталог модов • MINE VISUALS";
         Width = 900;
         Height = 650;
@@ -41,7 +44,7 @@ public sealed class ModCatalogWindow : Window
         var heading = new StackPanel { Margin = new Thickness(0, 0, 0, 18) };
         heading.Children.Add(new TextBlock { Text = "КАТАЛОГ МОДОВ", FontSize = 11, FontWeight = FontWeights.Bold, Foreground = Brush("#42E695") });
         heading.Children.Add(new TextBlock { Text = "Находи и устанавливай моды прямо отсюда", FontSize = 25, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 5, 0, 0) });
-        heading.Children.Add(new TextBlock { Text = "Modrinth • Minecraft 1.21.1 • Fabric", FontSize = 12, Foreground = Brush("#81978D"), Margin = new Thickness(0, 5, 0, 0) });
+        heading.Children.Add(new TextBlock { Text = $"Modrinth • Minecraft {_gameVersion} • Fabric", FontSize = 12, Foreground = Brush("#81978D"), Margin = new Thickness(0, 5, 0, 0) });
         root.Children.Add(heading);
 
         var search = new DockPanel { Margin = new Thickness(0, 0, 0, 16), LastChildFill = true };
@@ -165,7 +168,7 @@ public sealed class ModCatalogWindow : Window
             await InstallProjectAsync(mod.Id, installed, 0);
             RefreshInstalled();
             _status.Text = $"Готово! Установлено файлов: {installed.Count}.";
-            MessageBox.Show($"Мод «{mod.Title}» установлен вместе с обязательными зависимостями (если они указаны автором).\n\nВерсия игры: Minecraft 1.21.1 / Fabric.", "Установка завершена", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show($"Мод «{mod.Title}» установлен вместе с обязательными зависимостями (если они указаны автором).\n\nВерсия игры: Minecraft {_gameVersion} / Fabric.", "Установка завершена", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
@@ -178,13 +181,14 @@ public sealed class ModCatalogWindow : Window
     private async Task InstallProjectAsync(string projectId, HashSet<string> installed, int depth)
     {
         if (depth > 8) throw new InvalidOperationException("Слишком много уровней зависимостей. Установка отменена.");
-        var url = $"{Api}/project/{Uri.EscapeDataString(projectId)}/version?game_versions=%5B%221.21.1%22%5D&loaders=%5B%22fabric%22%5D";
+        var gameVersions = Uri.EscapeDataString(JsonSerializer.Serialize(new[] { _gameVersion }));
+        var url = $"{Api}/project/{Uri.EscapeDataString(projectId)}/version?game_versions={gameVersions}&loaders=%5B%22fabric%22%5D";
         using var response = await Http.GetAsync(url);
         response.EnsureSuccessStatusCode();
         using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         var versions = doc.RootElement;
         if (versions.ValueKind != JsonValueKind.Array || versions.GetArrayLength() == 0)
-            throw new InvalidOperationException($"Нет версии для Minecraft 1.21.1 / Fabric (ID: {projectId}).");
+            throw new InvalidOperationException($"Нет версии для Minecraft {_gameVersion} / Fabric (ID: {projectId}).");
 
         var version = versions[0];
         if (version.TryGetProperty("dependencies", out var dependencies))
