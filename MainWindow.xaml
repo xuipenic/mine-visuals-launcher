@@ -85,6 +85,8 @@
                     <Button Style="{StaticResource NavButton}" Content="⬇    Установить мод (.jar)" Click="InstallMod_Click" x:Name="InstallModButton" IsEnabled="False"/>
                     <Button Style="{StaticResource NavButton}" Content="▧    Установить ресурспак" Click="InstallResourcePack_Click" x:Name="InstallResourcePackButton" IsEnabled="False"/>
                     <Button Style="{StaticResource NavButton}" Content="▧    Папка ресурспаков" Click="OpenResourcePacks_Click" x:Name="OpenResourcePacksButton" IsEnabled="False"/>
+                    <Button Style="{StaticResource NavButton}" Content="✦    Установить свой скин" Click="InstallSkin_Click"/>
+                    <Button Style="{StaticResource NavButton}" Content="⊕    Установить прицел (.zip)" Click="InstallCrosshair_Click" x:Name="InstallCrosshairButton" IsEnabled="False"/>
                 </StackPanel>
                 <Border Grid.Row="3" Background="#111D18" CornerRadius="13" Padding="13">
                     <StackPanel>
