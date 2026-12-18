@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Windows;
 using Microsoft.Win32;
+using System.Windows.Media.Imaging;
 
 namespace MineVisualsLauncher;
 
@@ -95,6 +96,79 @@ public partial class MainWindow : Window
             }
             InstallStatus.Text = $"Установлено модов: {installed}. Папка: mods.";
             MessageBox.Show($"Установлено файлов модов: {installed}.\nПроверь совместимость с версией Minecraft, загрузчиком (Fabric/Forge/NeoForge) и зависимостями.", "Установка модов", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex) { ShowInstallError(ex); }
+    }
+
+    private void InstallSkin_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFileDialog
+        {
+            Title = "Выбери PNG-файл своего скина",
+            Filter = "Minecraft skin (*.png)|*.png",
+            CheckFileExists = true,
+            Multiselect = false
+        };
+        if (dialog.ShowDialog(this) != true) return;
+
+        try
+        {
+            using (var stream = File.OpenRead(dialog.FileName))
+            {
+                var image = BitmapFrame.Create(stream, BitmapCreateOptions.DelayCreation, BitmapCacheOption.None);
+                if ((image.PixelWidth != 64 || image.PixelHeight != 64) &&
+                    (image.PixelWidth != 64 || image.PixelHeight != 32))
+                {
+                    MessageBox.Show("Нужен PNG-скин размером 64×64 или 64×32 пикселя.", "Неверный размер скина", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+            }
+
+            var skinDirectory = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "MINE VISUALS", "Skins");
+            Directory.CreateDirectory(skinDirectory);
+            var savedSkin = Path.Combine(skinDirectory, "my-skin.png");
+            File.Copy(dialog.FileName, savedSkin, true);
+            InstallStatus.Text = "Скин сохранён. Открываю официальный сайт для применения.";
+            MessageBox.Show("Файл скина сохранён на компьютере. Сейчас откроется официальный сайт Minecraft — войди там и загрузи выбранный PNG. Лаунчер не запрашивает пароль Microsoft.", "Свой скин", MessageBoxButton.OK, MessageBoxImage.Information);
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = "https://www.minecraft.net/msaprofile/mygames/editskin",
+                UseShellExecute = true
+            });
+        }
+        catch (Exception ex) { ShowInstallError(ex); }
+    }
+
+    private void InstallCrosshair_Click(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(_gameDirectory)) return;
+        var dialog = new OpenFileDialog
+        {
+            Title = "Выбери ресурспак с новым прицелом",
+            Filter = "Ресурспак Minecraft (*.zip)|*.zip",
+            Multiselect = true,
+            CheckFileExists = true
+        };
+        if (dialog.ShowDialog(this) != true) return;
+
+        try
+        {
+            var target = Path.Combine(_gameDirectory, "resourcepacks");
+            Directory.CreateDirectory(target);
+            var installed = 0;
+            foreach (var file in dialog.FileNames)
+            {
+                var destination = Path.Combine(target, Path.GetFileName(file));
+                if (string.Equals(Path.GetFullPath(file), Path.GetFullPath(destination), StringComparison.OrdinalIgnoreCase))
+                    continue;
+                BackupIfExists(destination);
+                File.Copy(file, destination, true);
+                installed++;
+            }
+            InstallStatus.Text = $"Установлено паков прицела: {installed}. Включи их в настройках ресурсов.";
+            MessageBox.Show($"Установлено ресурспаков: {installed}.\nОткрой Minecraft → Настройки → Наборы ресурсов и включи нужный пак. Выбирай пак, который изменяет текстуру прицела (crosshair).", "Новый прицел", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex) { ShowInstallError(ex); }
     }
