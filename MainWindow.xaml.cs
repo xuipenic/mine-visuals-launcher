@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.IO.Compression;
 using System.IO;
 using System.Windows;
 using Microsoft.Win32;
@@ -36,6 +37,8 @@ public partial class MainWindow : Window
         InstallResourcePackButton.IsEnabled = true;
         OpenResourcePacksButton.IsEnabled = true;
         InstallCrosshairButton.IsEnabled = true;
+        BackupPackButton.IsEnabled = true;
+        OpenLogsButton.IsEnabled = true;
         InstallStatus.Text = "Папка выбрана. Можно устанавливать моды и ресурспаки.";
     }
 
@@ -353,6 +356,82 @@ public partial class MainWindow : Window
             MessageBox.Show($"Установлено ресурспаков: {installed}.\nОткрой Minecraft → Настройки → Наборы ресурсов, чтобы включить их.", "Установка ресурспаков", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex) { ShowInstallError(ex); }
+    }
+
+    private void BackupPack_Click(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(_gameDirectory) || !Directory.Exists(_gameDirectory)) return;
+        try
+        {
+            var folders = new[] { "mods", "config", "resourcepacks" };
+            var existing = folders.Select(name => (Name: name, Path: Path.Combine(_gameDirectory, name)))
+                .Where(item => Directory.Exists(item.Path)).ToArray();
+            if (existing.Length == 0)
+            {
+                MessageBox.Show("Пока нечего сохранять. Сначала установи моды или ресурспаки.", "Резервная копия", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            var backupDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "MINE VISUALS Backups");
+            Directory.CreateDirectory(backupDirectory);
+            var archivePath = Path.Combine(backupDirectory, $"minecraft-pack-{DateTime.Now:yyyyMMdd-HHmmss}.zip");
+            using (var archive = ZipFile.Open(archivePath, ZipArchiveMode.Create))
+            {
+                foreach (var folder in existing)
+                {
+                    foreach (var file in Directory.EnumerateFiles(folder.Path, "*", SearchOption.AllDirectories))
+                    {
+                        var relative = Path.GetRelativePath(_gameDirectory, file).Replace('\\', '/');
+                        archive.CreateEntryFromFile(file, relative, CompressionLevel.Optimal);
+                    }
+                }
+            }
+            InstallStatus.Text = $"Резервная копия создана: {Path.GetFileName(archivePath)}";
+            MessageBox.Show($"Готово! Сохранены папки mods, config и resourcepacks (если они есть).\n\nФайл: {archivePath}", "Резервная копия создана", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex) { ShowInstallError(ex); }
+    }
+
+    private async void CheckJava_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            InstallStatus.Text = "Проверяю Java...";
+            var startInfo = new ProcessStartInfo
+            {
+                FileName = "java",
+                Arguments = "-version",
+                UseShellExecute = false,
+                RedirectStandardError = true,
+                RedirectStandardOutput = true,
+                CreateNoWindow = true
+            };
+            using var process = Process.Start(startInfo);
+            if (process == null) throw new InvalidOperationException("Не удалось запустить Java.");
+            var errorTask = process.StandardError.ReadToEndAsync();
+            var outputTask = process.StandardOutput.ReadToEndAsync();
+            await process.WaitForExitAsync();
+            var output = (await errorTask) + (await outputTask);
+            if (process.ExitCode != 0)
+                throw new InvalidOperationException(string.IsNullOrWhiteSpace(output) ? "Команда java завершилась с ошибкой." : output.Trim());
+            var firstLine = output.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "Java найдена";
+            InstallStatus.Text = firstLine;
+            MessageBox.Show($"Java обнаружена!\n{firstLine}\n\nДля Minecraft 1.21.x и 26.1 обычно требуется Java 21 или новее. Если игра не запускается, проверь версию Java в профиле официального лаунчера.", "Проверка Java", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            InstallStatus.Text = "Java не найдена в PATH.";
+            MessageBox.Show("Не удалось обнаружить Java через команду java. Установи или выбери подходящую Java в настройках официального Minecraft Launcher.\n\n" + ex.Message, "Java не найдена", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
+    private void OpenLogs_Click(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(_gameDirectory)) return;
+        var logsDirectory = Path.Combine(_gameDirectory, "logs");
+        Directory.CreateDirectory(logsDirectory);
+        var latestLog = Path.Combine(logsDirectory, "latest.log");
+        OpenFolder(File.Exists(latestLog) ? latestLog : logsDirectory);
+        InstallStatus.Text = File.Exists(latestLog) ? "Открыт latest.log — последний журнал Minecraft." : "Открыта папка logs. Запусти игру, чтобы появился latest.log.";
     }
 
     private static void BackupIfExists(string destination)
