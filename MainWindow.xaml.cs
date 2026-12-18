@@ -177,7 +177,7 @@ public partial class MainWindow : Window
 
             InstallStatus.Text = $"Готово! Установлено модов оптимизации: {installedCount}.";
             MessageBox.Show(
-                $"Готово! Установлено файлов: {installedCount}.\n\nSodium • Lithium • FerriteCore • ImmediatelyFast • EntityCulling • Fabric API\n\nЗапусти профиль Fabric 1.21.1. Для отката удали эти файлы из папки mods — резервные копии останутся рядом.",
+                $"Готово! Установлено файлов: {installedCount}.\n\nSodium • Lithium • FerriteCore • ImmediatelyFast • EntityCulling • Fabric API\n\nЗапусти профиль Fabric " + SelectedGameVersion + ". Для отката удали эти файлы из папки mods — резервные копии останутся рядом.",
                 "БУСТ FPS • УСТАНОВКА ЗАВЕРШЕНА", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
