@@ -52,6 +52,17 @@ public partial class MainWindow : Window
         }
     }
 
+    private void ModCatalog_Click(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(_gameDirectory))
+        {
+            MessageBox.Show("Сначала выбери папку Minecraft.", "Каталог модов", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var window = new ModCatalogWindow(_gameDirectory) { Owner = this };
+        window.ShowDialog();
+    }
+
     private void MyVisuals_Click(object sender, RoutedEventArgs e)
     {
         if (string.IsNullOrWhiteSpace(_gameDirectory))
