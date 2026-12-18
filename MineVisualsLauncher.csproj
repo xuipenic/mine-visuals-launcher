@@ -8,5 +8,6 @@
     <AssemblyName>MineVisualsLauncher</AssemblyName>
     <RootNamespace>MineVisualsLauncher</RootNamespace>
     <Version>0.1.0</Version>
+    <ApplicationIcon>app.ico</ApplicationIcon>
   </PropertyGroup>
 </Project>
