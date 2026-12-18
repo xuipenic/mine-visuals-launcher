@@ -16,8 +16,8 @@
                     <TextBlock Text="✦" Foreground="{StaticResource AccentBrush}" FontSize="27" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                 </Border>
                 <StackPanel VerticalAlignment="Center">
-                    <TextBlock Text="MINE VISUALS" FontSize="22" FontWeight="Bold" CharacterSpacing="100"/>
-                    <TextBlock Text="LAUNCHER  •  EMERALD EDITION" FontSize="10" Foreground="{StaticResource MutedBrush}" CharacterSpacing="180"/>
+                    <TextBlock Text="MINE VISUALS" FontSize="22" FontWeight="Bold"/>
+                    <TextBlock Text="LAUNCHER  •  EMERALD EDITION" FontSize="10" Foreground="{StaticResource MutedBrush}"/>
                 </StackPanel>
             </StackPanel>
             <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#14251D" CornerRadius="20" Padding="13,8">
