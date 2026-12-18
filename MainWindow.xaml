@@ -139,7 +139,8 @@
                         <TextBlock Text="MINE VISUALS 100" FontSize="30" FontWeight="ExtraBold" Margin="0,13,0,0"/>
                         <TextBlock Text="Твой Minecraft. Твой стиль. Твои правила." FontSize="13" Foreground="#B5D9C2" Margin="0,6,0,18"/>
                         <StackPanel Orientation="Horizontal">
-                            <ComboBox x:Name="GameVersionComboBox" Width="112" Height="42" Margin="0,0,10,0" SelectedIndex="0" VerticalContentAlignment="Center" Background="#14231B" Foreground="#EAF7EF" BorderBrush="#2A704A" FontSize="12">
+                            <ComboBox x:Name="GameVersionComboBox" Width="112" Height="42" Margin="0,0,10,0" SelectedIndex="1" VerticalContentAlignment="Center" Background="#14231B" Foreground="#EAF7EF" BorderBrush="#2A704A" FontSize="12">
+                                <ComboBoxItem Content="1.21.1"/>
                                 <ComboBoxItem Content="1.21.11"/>
                                 <ComboBoxItem Content="26.1"/>
                             </ComboBox>
