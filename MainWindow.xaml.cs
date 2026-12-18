@@ -32,7 +32,55 @@ public partial class MainWindow : Window
         InstallModButton.IsEnabled = true;
         InstallResourcePackButton.IsEnabled = true;
         OpenResourcePacksButton.IsEnabled = true;
+        InstallCrosshairButton.IsEnabled = true;
         InstallStatus.Text = "Папка выбрана. Можно устанавливать моды и ресурспаки.";
+    }
+
+
+    // Навигация бокового меню: каждая кнопка выполняет реальное действие.
+    private void Home_Click(object sender, RoutedEventArgs e)
+    {
+        InstallStatus.Text = string.IsNullOrWhiteSpace(_gameDirectory)
+            ? "Выбери папку Minecraft, чтобы начать."
+            : "Главная открыта. Лаунчер готов к работе.";
+        if (HomeNavButton != null)
+        {
+            HomeNavButton.Background = new System.Windows.Media.SolidColorBrush(
+                System.Windows.Media.Color.FromRgb(23, 40, 32));
+            HomeNavButton.Foreground = new System.Windows.Media.SolidColorBrush(
+                System.Windows.Media.Color.FromRgb(66, 230, 149));
+        }
+    }
+
+    private void MyVisuals_Click(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(_gameDirectory))
+        {
+            MessageBox.Show("Сначала выбери папку Minecraft.", "Мои визуалы",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        OpenMods_Click(sender, e);
+        InstallStatus.Text = "Открыта папка модов — здесь находятся установленные визуалы.";
+    }
+
+    private void Updates_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = "https://github.com/xuipenic/mine-visuals-launcher/actions",
+                UseShellExecute = true
+            });
+            InstallStatus.Text = "Открыта страница сборок и обновлений лаунчера на GitHub.";
+        }
+        catch (Exception ex) { ShowInstallError(ex); }
+    }
+
+    private void Settings_Click(object sender, RoutedEventArgs e)
+    {
+        ChooseFolder_Click(sender, e);
     }
 
     private void ChooseFolder_Click(object sender, RoutedEventArgs e)
