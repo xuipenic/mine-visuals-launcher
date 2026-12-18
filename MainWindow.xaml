@@ -74,10 +74,10 @@
                 </StackPanel>
                 <StackPanel Grid.Row="2">
                     <TextBlock Text="МЕНЮ" FontSize="9" Foreground="#597065" FontWeight="Bold" Margin="12,0,0,10"/>
-                    <Button Style="{StaticResource NavButton}" Background="#172820" Foreground="#42E695" Content="⌂    Главная"/>
-                    <Button Style="{StaticResource NavButton}" Content="✧    Мои визуалы"/>
-                    <Button Style="{StaticResource NavButton}" Content="⇧    Обновления"/>
-                    <Button Style="{StaticResource NavButton}" Content="⚙    Настройки"/>
+                    <Button x:Name="HomeNavButton" Style="{StaticResource NavButton}" Background="#172820" Foreground="#42E695" Content="⌂    Главная" Click="Home_Click"/>
+                    <Button Style="{StaticResource NavButton}" Content="✧    Мои визуалы" Click="MyVisuals_Click"/>
+                    <Button Style="{StaticResource NavButton}" Content="⇧    Обновления" Click="Updates_Click"/>
+                    <Button Style="{StaticResource NavButton}" Content="⚙    Настройки" Click="Settings_Click"/>
                     <Border Height="1" Background="#1B2924" Margin="8,18"/>
                     <TextBlock Text="ПОЛЕЗНОЕ" FontSize="9" Foreground="#597065" FontWeight="Bold" Margin="12,0,0,10"/>
                     <Button Style="{StaticResource NavButton}" Content="▣    Папка Minecraft" Click="OpenGame_Click"/>
