@@ -191,6 +191,10 @@
                             <TextBlock Text="Кнопка запуска откроет официальный Minecraft Launcher. В нём выбери профиль Fabric 1.21.1 и нажми «Играть». MINE VISUALS не запрашивает пароль Microsoft." Foreground="#A5BBAA" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0"/>
                         </StackPanel>
                     </Border>
+                    <TextBlock Text="БЫСТРЫЕ ИНСТРУМЕНТЫ" FontSize="9" Foreground="#42E695" FontWeight="Bold" Margin="2,2,0,7"/>
+                    <Button Style="{StaticResource SoftButton}" Content="▣  СОЗДАТЬ РЕЗЕРВНУЮ КОПИЮ" HorizontalContentAlignment="Center" Padding="12,10" Margin="0,0,0,7" Click="BackupPack_Click" x:Name="BackupPackButton" IsEnabled="False"/>
+                    <Button Style="{StaticResource SoftButton}" Content="☑  ПРОВЕРИТЬ JAVA" HorizontalContentAlignment="Center" Padding="12,10" Margin="0,0,0,7" Click="CheckJava_Click"/>
+                    <Button Style="{StaticResource SoftButton}" Content="▤  ОТКРЫТЬ ЛОГИ ИГРЫ" HorizontalContentAlignment="Center" Padding="12,10" Click="OpenLogs_Click" x:Name="OpenLogsButton" IsEnabled="False"/>
                 </StackPanel>
             </Grid>
             <Grid Grid.Row="3" Margin="2,17,2,0">
