@@ -1,0 +1,87 @@
+<Window x:Class="MineVisualsLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MINE VISUALS LAUNCHER" Height="690" Width="1080"
+        MinHeight="620" MinWidth="900" WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}">
+    <Grid Margin="26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Margin="0,0,0,22">
+            <StackPanel Orientation="Horizontal">
+                <Border Width="46" Height="46" CornerRadius="14" Background="#173A2A" Margin="0,0,14,0">
+                    <TextBlock Text="✦" Foreground="{StaticResource AccentBrush}" FontSize="27" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="MINE VISUALS" FontSize="22" FontWeight="Bold" CharacterSpacing="100"/>
+                    <TextBlock Text="LAUNCHER  •  EMERALD EDITION" FontSize="10" Foreground="{StaticResource MutedBrush}" CharacterSpacing="180"/>
+                </StackPanel>
+            </StackPanel>
+            <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#14251D" CornerRadius="20" Padding="13,8">
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse Width="7" Height="7" Fill="{StaticResource AccentBrush}" Margin="0,0,8,0"/>
+                    <TextBlock Text="LOCAL INSTALLER" FontSize="10" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.55*"/>
+                <ColumnDefinition Width="18"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="{StaticResource PanelBrush}" CornerRadius="20" Padding="24">
+                <StackPanel>
+                    <TextBlock Text="Добро пожаловать" FontSize="26" FontWeight="Bold"/>
+                    <TextBlock Text="Управляй установкой MINE VISUALS 100 в одном месте." Foreground="{StaticResource MutedBrush}" Margin="0,7,0,24" TextWrapping="Wrap"/>
+                    <Border Background="#0B1518" CornerRadius="16" Padding="18" Margin="0,0,0,18">
+                        <StackPanel>
+                            <TextBlock Text="ПАПКА MINECRAFT" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="GamePathText" Text="Папка не выбрана" Margin="0,9,0,14" TextWrapping="Wrap" Foreground="{StaticResource TextBrush}"/>
+                            <Button x:Name="ChooseFolderButton" Content="Выбрать папку игры" HorizontalAlignment="Left" Click="ChooseFolder_Click"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="#0B1518" CornerRadius="16" Padding="18">
+                        <StackPanel>
+                            <TextBlock Text="УСТАНОВКА МОДА" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="SemiBold"/>
+                            <TextBlock Text="Выбери собранный .jar файл MINE VISUALS 100. Лаунчер сохранит его в папку mods." Margin="0,9,0,15" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+                            <Button x:Name="InstallButton" Content="Установить мод из .jar" HorizontalAlignment="Left" Click="InstallJar_Click" IsEnabled="False"/>
+                            <TextBlock x:Name="InstallStatus" Text="Сначала выбери папку Minecraft." Margin="0,13,0,0" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+            <StackPanel Grid.Column="2">
+                <Border Background="{StaticResource PanelBrush}" CornerRadius="20" Padding="20" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="БЫСТРЫЕ ДЕЙСТВИЯ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,14"/>
+                        <Button Content="Открыть папку mods" Click="OpenMods_Click" Margin="0,0,0,10" IsEnabled="False" x:Name="OpenModsButton"/>
+                        <Button Content="Открыть папку игры" Click="OpenGame_Click" Background="#24352D" Foreground="{StaticResource TextBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="{StaticResource PanelBrush}" CornerRadius="20" Padding="20" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="ИНФОРМАЦИЯ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,13"/>
+                        <TextBlock Text="Версия лаунчера" Foreground="{StaticResource MutedBrush}" FontSize="11"/>
+                        <TextBlock Text="0.1.0 • Первый запуск" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,13"/>
+                        <TextBlock Text="Поддерживаемая система" Foreground="{StaticResource MutedBrush}" FontSize="11"/>
+                        <TextBlock Text="Windows 10 / 11 • x64" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,13"/>
+                        <TextBlock Text="Minecraft" Foreground="{StaticResource MutedBrush}" FontSize="11"/>
+                        <TextBlock Text="Fabric • версия мода 1.21.1" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Background="#14251D" CornerRadius="20" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="БЕЗОПАСНОСТЬ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"/>
+                        <TextBlock Text="Вход в Microsoft и покупка Minecraft остаются в официальном лаунчере. Мы не просим пароль от аккаунта." Margin="0,9,0,0" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+        <TextBlock Grid.Row="2" Text="MINE VISUALS • Сделано для комфортной игры" Foreground="{StaticResource MutedBrush}" FontSize="10" Margin="2,18,0,0"/>
+    </Grid>
+</Window>
