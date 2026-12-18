@@ -141,6 +141,7 @@
                         <StackPanel Orientation="Horizontal">
                             <Button x:Name="InstallButton" Style="{StaticResource ActionButton}" Content="УСТАНОВИТЬ / ОБНОВИТЬ  →" Click="InstallJar_Click" IsEnabled="False"/>
                             <Button x:Name="BoostFpsButton" Style="{StaticResource SoftButton}" Content="⚡ БУСТ FPS" Click="BoostFps_Click" IsEnabled="False" Margin="10,0,0,0"/>
+                            <Button x:Name="LaunchGameButton" Style="{StaticResource ActionButton}" Content="▶ ЗАПУСТИТЬ ИГРУ" Click="LaunchGame_Click" IsEnabled="False" Margin="10,0,0,0"/>
                             <TextBlock Text="Fabric 1.21.1" Foreground="#A5C5B1" FontSize="11" VerticalAlignment="Center" Margin="15,0,0,0"/>
                         </StackPanel>
                     </StackPanel>
@@ -182,7 +183,7 @@
                     <Border Background="#101E17" BorderBrush="#244A32" BorderThickness="1" CornerRadius="17" Padding="19">
                         <StackPanel>
                             <TextBlock Text="ВАЖНО" FontSize="9" Foreground="#42E695" FontWeight="Bold"/>
-                            <TextBlock Text="Для входа и запуска Minecraft используй официальный лаунчер. MINE VISUALS не запрашивает пароль Microsoft." Foreground="#A5BBAA" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                            <TextBlock Text="Кнопка запуска откроет официальный Minecraft Launcher. В нём выбери профиль Fabric 1.21.1 и нажми «Играть». MINE VISUALS не запрашивает пароль Microsoft." Foreground="#A5BBAA" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>
