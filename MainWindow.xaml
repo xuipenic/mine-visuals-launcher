@@ -139,6 +139,7 @@
                         <TextBlock Text="Твой Minecraft. Твой стиль. Твои правила." FontSize="13" Foreground="#B5D9C2" Margin="0,6,0,18"/>
                         <StackPanel Orientation="Horizontal">
                             <Button x:Name="InstallButton" Style="{StaticResource ActionButton}" Content="УСТАНОВИТЬ / ОБНОВИТЬ  →" Click="InstallJar_Click" IsEnabled="False"/>
+                            <Button x:Name="BoostFpsButton" Style="{StaticResource SoftButton}" Content="⚡ БУСТ FPS" Click="BoostFps_Click" IsEnabled="False" Margin="10,0,0,0"/>
                             <TextBlock Text="Fabric 1.21.1" Foreground="#A5C5B1" FontSize="11" VerticalAlignment="Center" Margin="15,0,0,0"/>
                         </StackPanel>
                     </StackPanel>
