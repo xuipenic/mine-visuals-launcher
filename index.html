@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MINE VISUALS — Launcher Preview</title>
+<style>
+:root{--bg:#080d12;--panel:#101a20;--panel2:#14232a;--line:#20343a;--green:#39d98a;--green2:#1fa96b;--muted:#8da59c;--text:#edf8f2;--radius:19px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#123b2d 0,transparent 34%),radial-gradient(ellipse at 0 100%,#102b24 0,transparent 30%),var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1440px;min-height:100vh;margin:auto;padding:24px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px}
+.sidebar,.main{background:rgba(13,22,27,.9);border:1px solid var(--line);border-radius:24px;box-shadow:0 22px 70px #0005}.sidebar{padding:22px 16px;display:flex;flex-direction:column;min-height:calc(100vh - 48px)}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 8px 26px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#55f0a2,#117c50);display:grid;place-items:center;box-shadow:0 0 28px #31d88855;font-size:22px;color:#062116}.brand strong{font-size:15px;letter-spacing:1.2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:2px}
+.nav-label{color:#668078;font-size:10px;letter-spacing:1.8px;padding:12px 12px 8px}.nav{display:grid;gap:6px}.nav button{border:1px solid transparent;background:transparent;text-align:left;padding:12px;border-radius:12px;color:#9db4aa;display:flex;gap:12px;align-items:center;transition:.2s}.nav button:hover{background:#172821;color:#eafff2}.nav button.active{background:linear-gradient(90deg,#163b2a,#14251e);border-color:#285c40;color:#6ef0a9;box-shadow:inset 3px 0 #39d98a}.ico{width:19px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;padding:14px 10px 0}.build{border:1px solid var(--line);background:#0c1519;border-radius:14px;padding:13px;color:var(--muted);font-size:11px}.build b{color:#b9d7c8;font-size:12px;display:block;margin-bottom:4px}
+.main{padding:26px;min-width:0}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.crumb{color:var(--muted);font-size:12px}.crumb b{color:#e9f6ef;font-weight:600}.topright{display:flex;align-items:center;gap:10px}.status{display:flex;gap:8px;align-items:center;border:1px solid #254737;background:#10251b;padding:8px 12px;border-radius:99px;color:#9de7ba;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#244c3b,#12251d);display:grid;place-items:center;color:#8bf2b7;border:1px solid #2e5a43}
+h1{font-size:28px;letter-spacing:-.8px;margin:0 0 6px}.subtitle{color:var(--muted);margin:0 0 24px}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#143a2a,#10241e 55%,#102027);border:1px solid #28543e;border-radius:22px;padding:26px;margin-bottom:20px;min-height:180px}.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #58e79a25;border-radius:50%;right:5%;top:-80px;box-shadow:0 0 0 25px #58e79a08,0 0 0 55px #58e79a05}.eyebrow{color:#8ae7b0;font-size:10px;letter-spacing:2px;font-weight:700}.hero h2{font-size:25px;margin:9px 0 6px;position:relative;z-index:1}.hero p{color:#a8c7b5;max-width:470px;margin:0 0 18px;position:relative;z-index:1}.actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}.btn{border:1px solid #315444;background:#172920;padding:10px 15px;border-radius:11px;font-weight:600;font-size:12px}.btn.primary{background:linear-gradient(135deg,#42df91,#1aa96b);border:0;color:#062317;box-shadow:0 7px 22px #21c77830}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{background:linear-gradient(145deg,#121f24,#0f191e);border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.card h3{margin:0;font-size:14px}.muted{color:var(--muted);font-size:12px}.big{font-size:21px;font-weight:700;margin:5px 0}.tag{font-size:10px;color:#8fe9b6;background:#153526;padding:5px 8px;border-radius:99px}.bar{height:6px;background:#1d302d;border-radius:99px;overflow:hidden;margin-top:12px}.bar span{display:block;height:100%;width:72%;background:linear-gradient(90deg,#1caa6b,#67e9a2);border-radius:99px}.section{display:none}.section.active{display:block;animation:appear .25s ease}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.setting{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px solid #1c2b30}.setting:last-child{border:0}.setting strong{display:block;font-size:13px}.setting small{color:var(--muted);display:block;margin-top:3px;font-size:11px}.switch{width:42px;height:24px;border-radius:99px;border:1px solid #345048;background:#20342e;padding:3px;flex:none}.switch:after{content:"";display:block;width:16px;height:16px;border-radius:50%;background:#789387;transition:.2s}.switch.on{background:#17643e;border-color:#29975f}.switch.on:after{transform:translateX(17px);background:#8dffc0}
+.field{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.field input[type=range]{accent-color:var(--green);width:150px}.field input[type=color]{width:38px;height:32px;border:0;background:transparent}.field input[type=file]{max-width:100%;color:var(--muted);font-size:11px}.preview-cross{height:150px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(45deg,#101a20 25%,#132229 25%,#132229 50%,#101a20 50%,#101a20 75%,#132229 75%);background-size:22px 22px;display:grid;place-items:center;margin:14px 0}.cross{position:relative;width:30px;height:30px}.cross:before,.cross:after{content:"";position:absolute;background:var(--cross,#39d98a);border-radius:2px;box-shadow:0 0 8px var(--cross,#39d98a)}.cross:before{width:3px;height:28px;left:13.5px;top:1px}.cross:after{height:3px;width:28px;top:13.5px;left:1px}.skin-preview{width:100px;height:140px;border-radius:12px;background:linear-gradient(90deg,#294a3b 30%,#4d8b67 30% 70%,#294a3b 70%);margin:12px auto;display:grid;place-items:center;color:#d8ffe7;font-size:36px;border:1px solid #39624d}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#173326;border:1px solid #32754f;border-radius:12px;padding:12px 18px;color:#caffdc;box-shadow:0 12px 40px #0008;transition:.25s;pointer-events:none;z-index:9}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{color:#60786e;font-size:10px;text-align:center;margin-top:22px}
+@media(max-width:850px){.app{grid-template-columns:1fr;padding:12px}.sidebar{min-height:auto;padding:12px}.brand{padding:4px 8px 12px}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.main{padding:18px}.top{margin-bottom:18px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.main{padding:15px}.hero{padding:20px}.topright .status{display:none}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">✦</div><div><strong>MINE VISUALS</strong><small>LAUNCHER · PREVIEW</small></div></div>
+ <div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span>Главная</button>
+  <button data-page="game"><span class="ico">▣</span>Minecraft</button>
+  <button data-page="mods"><span class="ico">◇</span>Моды и ресурспаки</button>
+  <button data-page="skin"><span class="ico">♙</span>Мой скин</button>
+  <button data-page="crosshair"><span class="ico">⊕</span>Прицел</button>
+  <button data-page="settings"><span class="ico">⚙</span>Настройки</button>
+ </nav>
+ <div class="side-bottom"><div class="build"><b>MINE VISUALS LAUNCHER</b>Демонстрационная версия<br>UI build 0.2 · Emerald</div></div>
+</aside>
+<main class="main">
+ <header class="top"><div class="crumb">MINE VISUALS <span style="color:#466056"> / </span><b id="crumb">Главная</b></div><div class="topright"><div class="status"><span class="dot"></span> ДЕМО-РЕЖИМ</div><div class="avatar">M</div></div></header>
+
+<section class="section active" id="home">
+ <h1>С возвращением!</h1><p class="subtitle">Всё для твоего Minecraft — в одном месте.</p>
+ <div class="hero"><div class="eyebrow">YOUR MINECRAFT. YOUR STYLE.</div><h2>Готов к новой игре?</h2><p>Настрой внешний вид, управляй модами и подготовь Minecraft к запуску.</p><div class="actions"><button class="btn primary" onclick="toast('В демо запуск Minecraft отключён')">▶　Запустить Minecraft</button><button class="btn" onclick="go('mods')">Управление файлами　→</button></div></div>
+ <div class="grid">
+  <div class="card"><div class="card-head"><h3>Версия Minecraft</h3><span class="tag">JAVA</span></div><div class="big">1.21.1</div><div class="muted">Fabric · Java 21</div></div>
+  <div class="card"><div class="card-head"><h3>Папка игры</h3><span class="tag">ДЕМО</span></div><div class="big" style="font-size:15px">.minecraft</div><div class="muted">Путь не подключён в браузере</div></div>
+  <div class="card"><div class="card-head"><h3>Моды</h3><span class="tag">ПРИМЕР</span></div><div class="big">MINE VISUALS 100</div><div class="muted">Fabric client mod</div><div class="bar"><span></span></div></div>
+  <div class="card"><div class="card-head"><h3>Твой профиль</h3><span class="tag">ЛОКАЛЬНО</span></div><div class="big">Игрок</div><div class="muted">Веб-демо без входа в аккаунт</div></div>
+ </div>
+ </section>
+
+<section class="section" id="game"><h1>Minecraft</h1><p class="subtitle">Настройки подключения и папки игры.</p>
+ <div class="card"><div class="card-head"><h3>Игровая директория</h3><span class="tag">НЕ ПОДКЛЮЧЕНА</span></div><p class="muted">Обычный сайт не может сам прочитать папку .minecraft. Для этого нужна установленная Windows-версия лаунчера.</p><div class="field"><button class="btn primary" onclick="toast('Выбор папки доступен в приложении Windows')">Выбрать папку</button><button class="btn" onclick="toast('Открытие папки доступно в приложении Windows')">Открыть .minecraft</button></div></div>
+ <div class="grid" style="margin-top:15px"><div class="card"><h3>Версия игры</h3><div class="field"><select class="btn"><option>1.21.1</option><option>1.21.4</option><option>1.21.11</option></select></div></div><div class="card"><h3>Загрузчик</h3><div class="big">Fabric</div><div class="muted">Поддержка профилей — в планах</div></div></div>
+ </section>
+
+<section class="section" id="mods"><h1>Моды и ресурспаки</h1><p class="subtitle">Подготовь свою сборку Minecraft.</p>
+ <div class="grid">
+ <div class="card"><div class="card-head"><h3>Установить моды</h3><span class="tag">.JAR</span></div><p class="muted">Выбери один или несколько файлов модов.</p><div class="field"><input type="file" accept=".jar" multiple id="modsFile"><button class="btn primary" onclick="demoFiles('modsFile','Моды')">Выбрать</button></div></div>
+ <div class="card"><div class="card-head"><h3>Ресурспаки</h3><span class="tag">.ZIP</span></div><p class="muted">Выбери ZIP-архив ресурспака.</p><div class="field"><input type="file" accept=".zip" multiple id="packsFile"><button class="btn primary" onclick="demoFiles('packsFile','Ресурспаки')">Выбрать</button></div></div>
+ </div>
+ <div class="card" style="margin-top:15px"><h3>Важно</h3><p class="muted">В этой веб-демоверсии выбор файлов только показывает их названия. Реальная установка в .minecraft выполняется Windows-приложением.</p></div>
+ </section>
+
+<section class="section" id="skin"><h1>Мой скин</h1><p class="subtitle">Посмотри, как будет выглядеть раздел скинов.</p>
+ <div class="grid"><div class="card"><h3>Предпросмотр</h3><div class="skin-preview" id="skinPreview">♙</div><p class="muted" style="text-align:center" id="skinName">Скин не выбран</p></div>
+ <div class="card"><h3>Загрузить скин</h3><p class="muted">Выбери PNG-файл скина Minecraft (64×64 или 64×32).</p><div class="field"><input type="file" id="skinFile" accept="image/png"></div><div class="field"><button class="btn primary" onclick="previewSkin()">Предпросмотр</button><button class="btn" onclick="toast('Применение скина — через официальный сайт Minecraft')">Как применить?</button></div></div></div>
+ </section>
+
+<section class="section" id="crosshair"><h1>Редактор прицела</h1><p class="subtitle">Настрой внешний вид прицела и посмотри результат.</p>
+ <div class="grid"><div class="card"><h3>Предпросмотр в игре</h3><div class="preview-cross"><div class="cross" id="crossPreview"></div></div><p class="muted">Так будет выглядеть выбранный прицел.</p></div>
+ <div class="card"><h3>Внешний вид</h3>
+ <div class="setting"><div><strong>Цвет прицела</strong><small>Выбери любой цвет</small></div><input type="color" id="crossColor" value="#39d98a"></div>
+ <div class="setting"><div><strong>Размер</strong><small>Длина линий</small></div><div class="field"><input type="range" id="crossSize" min="8" max="30" value="14"><span id="sizeVal" class="muted">14</span></div></div>
+ <div class="setting"><div><strong>Толщина</strong><small>Ширина линий</small></div><div class="field"><input type="range" id="crossWidth" min="1" max="5" value="3"><span id="widthVal" class="muted">3</span></div></div>
+ <div class="setting"><div><strong>Точка в центре</strong><small>Добавить центральную точку</small></div><button class="switch" id="centerToggle" aria-label="Точка в центре"></button></div>
+ </div></div><div class="field"><button class="btn primary" onclick="toast('Настройки прицела сохранены в этом предпросмотре')">Сохранить настройки</button><button class="btn" onclick="resetCross()">Сбросить</button></div>
+ </section>
+
+<section class="section" id="settings"><h1>Настройки</h1><p class="subtitle">Персонализируй лаунчер под себя.</p>
+ <div class="card">
+ <div class="setting"><div><strong>Анимации интерфейса</strong><small>Плавные переходы между разделами</small></div><button class="switch on" data-switch></button></div>
+ <div class="setting"><div><strong>Компактный режим</strong><small>Больше пространства для содержимого</small></div><button class="switch" data-switch></button></div>
+ <div class="setting"><div><strong>Звуки интерфейса</strong><small>Звуки нажатия кнопок</small></div><button class="switch" data-switch></button></div>
+ <div class="setting"><div><strong>Цветовая тема</strong><small>Основная тема лаунчера</small></div><span class="tag">EMERALD</span></div>
+ </div></section>
+ <footer> MINE VISUALS LAUNCHER · INTERACTIVE WEB PREVIEW · НЕ ПОДКЛЮЧАЕТСЯ К MINECRAFT </footer>
+</main></div>
+<div class="toast" id="toast"></div>
+<script>
+const pages={home:'Главная',game:'Minecraft',mods:'Моды и ресурспаки',skin:'Мой скин',crosshair:'Прицел',settings:'Настройки'};
+function go(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=pages[id];}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.querySelectorAll('[data-switch]').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')));
+let toastTimer;function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
+function demoFiles(id,label){const files=[...document.getElementById(id).files];toast(files.length?label+': '+files.map(f=>f.name).join(', '):'Сначала выбери файл')}
+function previewSkin(){const f=document.getElementById('skinFile').files[0];if(!f){toast('Сначала выбери PNG-файл');return}const im=new Image();im.onload=()=>{if(!((im.width===64&&im.height===64)||(im.width===64&&im.height===32))){toast('Нужен PNG 64×64 или 64×32');return}document.getElementById('skinPreview').style.backgroundImage='url('+URL.createObjectURL(f)+')';document.getElementById('skinPreview').style.backgroundSize='cover';document.getElementById('skinPreview').textContent='';document.getElementById('skinName').textContent=f.name;toast('Предпросмотр скина готов')};im.src=URL.createObjectURL(f)}
+const root=document.documentElement;const color=document.getElementById('crossColor'),size=document.getElementById('crossSize'),width=document.getElementById('crossWidth'),dot=document.getElementById('centerToggle');
+function updateCross(){const s=+size.value,w=+width.value;root.style.setProperty('--cross',color.value);const c=document.getElementById('crossPreview');c.style.width=(s*2+2)+'px';c.style.height=(s*2+2)+'px';c.style.setProperty('--unused','');c.style.setProperty('background','');c.style.setProperty('filter','');c.style.setProperty('transform','scale(1)');c.style.setProperty('--cross',color.value);c.style.setProperty('width',(s*2+2)+'px');c.style.setProperty('height',(s*2+2)+'px');c.style.background='radial-gradient(circle '+(dot.classList.contains('on')?'2px':'0px')+' at center,'+color.value+' 98%,transparent 100%)';c.style.setProperty('--cross',color.value);c.style.setProperty('fontSize',w+'px');c.style.setProperty('outline','none');c.style.setProperty('boxShadow','none');c.style.setProperty('borderRadius','0');c.style.setProperty('backgroundSize','auto');c.style.setProperty('backgroundRepeat','no-repeat');c.style.setProperty('backgroundPosition','center');c.style.setProperty('backgroundColor','transparent');c.style.setProperty('clipPath','none');c.style.setProperty('mask','none');c.style.setProperty('opacity','1');c.style.setProperty('filter','drop-shadow(0 0 3px '+color.value+')');c.style.setProperty('--line-size',w+'px');c.querySelectorAll('i').forEach(x=>x.remove());c.innerHTML='<i style="position:absolute;left:calc(50% - '+(w/2)+'px);top:0;width:'+w+'px;height:100%;background:'+color.value+';border-radius:2px"></i><i style="position:absolute;top:calc(50% - '+(w/2)+'px);left:0;height:'+w+'px;width:100%;background:'+color.value+';border-radius:2px"></i>'+(dot.classList.contains('on')?'<i style="position:absolute;left:calc(50% - 2px);top:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:'+color.value+'"></i>':'');document.getElementById('sizeVal').textContent=s;document.getElementById('widthVal').textContent=w}
+[color,size,width].forEach(x=>x.addEventListener('input',updateCross));dot.addEventListener('click',()=>{dot.classList.toggle('on');updateCross()});function resetCross(){color.value='#39d98a';size.value=14;width.value=3;dot.classList.remove('on');updateCross();toast('Прицел сброшен')}updateCross();
+</script>
+</body></html>
