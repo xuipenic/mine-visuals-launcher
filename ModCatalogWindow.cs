@@ -165,15 +165,12 @@ public sealed class ModCatalogWindow : Window
             await InstallProjectAsync(mod.Id, installed, 0);
             RefreshInstalled();
             _status.Text = $"Готово! Установлено файлов: {installed.Count}.";
-            MessageBox.Show($"Мод «{mod.Title}» установлен вместе с обязательными зависимостями (если они указаны автором).
-
-Версия игры: Minecraft 1.21.1 / Fabric.", "Установка завершена", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show($"Мод «{mod.Title}» установлен вместе с обязательными зависимостями (если они указаны автором).\n\nВерсия игры: Minecraft 1.21.1 / Fabric.", "Установка завершена", MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
             _status.Text = "Не удалось установить мод.";
-            MessageBox.Show("Установка остановлена:
-" + ex.Message, "Каталог модов", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show("Установка остановлена:\n" + ex.Message, "Каталог модов", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         finally { _install.IsEnabled = _results.SelectedItem is ModEntry; }
     }
