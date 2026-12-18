@@ -82,6 +82,9 @@
                     <TextBlock Text="ПОЛЕЗНОЕ" FontSize="9" Foreground="#597065" FontWeight="Bold" Margin="12,0,0,10"/>
                     <Button Style="{StaticResource NavButton}" Content="▣    Папка Minecraft" Click="OpenGame_Click"/>
                     <Button Style="{StaticResource NavButton}" Content="▤    Папка модов" Click="OpenMods_Click" x:Name="OpenModsButton" IsEnabled="False"/>
+                    <Button Style="{StaticResource NavButton}" Content="⬇    Установить мод (.jar)" Click="InstallMod_Click" x:Name="InstallModButton" IsEnabled="False"/>
+                    <Button Style="{StaticResource NavButton}" Content="▧    Установить ресурспак" Click="InstallResourcePack_Click" x:Name="InstallResourcePackButton" IsEnabled="False"/>
+                    <Button Style="{StaticResource NavButton}" Content="▧    Папка ресурспаков" Click="OpenResourcePacks_Click" x:Name="OpenResourcePacksButton" IsEnabled="False"/>
                 </StackPanel>
                 <Border Grid.Row="3" Background="#111D18" CornerRadius="13" Padding="13">
                     <StackPanel>
