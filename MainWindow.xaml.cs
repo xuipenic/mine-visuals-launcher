@@ -28,6 +28,7 @@ public partial class MainWindow : Window
         GamePathText.Text = path;
         InstallButton.IsEnabled = true;
         BoostFpsButton.IsEnabled = true;
+        LaunchGameButton.IsEnabled = true;
         OpenModsButton.IsEnabled = true;
         InstallModButton.IsEnabled = true;
         InstallResourcePackButton.IsEnabled = true;
@@ -375,6 +376,53 @@ public partial class MainWindow : Window
         var path = Path.Combine(_gameDirectory, "resourcepacks");
         Directory.CreateDirectory(path);
         OpenFolder(path);
+    }
+
+
+    private void LaunchGame_Click(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(_gameDirectory) || !Directory.Exists(_gameDirectory))
+        {
+            MessageBox.Show("Сначала выбери существующую папку Minecraft.", "Запуск игры",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        try
+        {
+            var candidates = new[]
+            {
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86),
+                    "Minecraft Launcher", "MinecraftLauncher.exe"),
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
+                    "Minecraft Launcher", "MinecraftLauncher.exe"),
+                Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "Programs", "Minecraft Launcher", "MinecraftLauncher.exe")
+            };
+            var launcherPath = candidates.FirstOrDefault(File.Exists);
+
+            if (!string.IsNullOrWhiteSpace(launcherPath))
+            {
+                Process.Start(new ProcessStartInfo { FileName = launcherPath, UseShellExecute = true });
+            }
+            else
+            {
+                // Try the Microsoft Store app package installation.
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = "explorer.exe",
+                    Arguments = "shell:AppsFolder\\Microsoft.4297127D64EC6_8wekyb3d8bbwe!Minecraft",
+                    UseShellExecute = true
+                });
+            }
+
+            InstallStatus.Text = "Открываю Minecraft Launcher. Выбери профиль Fabric 1.21.1 и нажми «Играть».";
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Не удалось открыть Minecraft Launcher. Убедись, что он установлен.\n\n" + ex.Message,
+                "Запуск игры", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
     }
 
     private void OpenGame_Click(object sender, RoutedEventArgs e)
