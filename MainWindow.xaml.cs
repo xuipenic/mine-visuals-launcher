@@ -3,12 +3,16 @@ using System.IO;
 using System.Windows;
 using Microsoft.Win32;
 using System.Windows.Media.Imaging;
+using System.Net.Http;
+using System.Text.Json;
 
 namespace MineVisualsLauncher;
 
 public partial class MainWindow : Window
 {
     private string? _gameDirectory;
+    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromMinutes(3) };
+    private const string ModrinthApi = "https://api.modrinth.com/v2";
 
     public MainWindow()
     {
@@ -23,6 +27,7 @@ public partial class MainWindow : Window
         _gameDirectory = path;
         GamePathText.Text = path;
         InstallButton.IsEnabled = true;
+        BoostFpsButton.IsEnabled = true;
         OpenModsButton.IsEnabled = true;
         InstallModButton.IsEnabled = true;
         InstallResourcePackButton.IsEnabled = true;
@@ -39,6 +44,87 @@ public partial class MainWindow : Window
         };
         if (dialog.ShowDialog(this) == true)
             SetGameDirectory(dialog.FolderName);
+    }
+
+    // Скачивает последние совместимые Fabric-моды оптимизации из Modrinth.
+    private async void BoostFps_Click(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(_gameDirectory)) return;
+
+        var answer = MessageBox.Show(
+            "Будут установлены совместимые версии Sodium, Lithium, FerriteCore, ImmediatelyFast и EntityCulling для Minecraft 1.21.1 / Fabric.\n\nСуществующие файлы с такими именами будут сохранены как резервные копии. Продолжить?",
+            "БУСТ FPS • MINE VISUALS", MessageBoxButton.YesNo, MessageBoxImage.Question);
+        if (answer != MessageBoxResult.Yes) return;
+
+        BoostFpsButton.IsEnabled = false;
+        InstallStatus.Text = "Подключаюсь к Modrinth и проверяю совместимость...";
+        try
+        {
+            var modsDirectory = Path.Combine(_gameDirectory, "mods");
+            Directory.CreateDirectory(modsDirectory);
+
+            // Fabric API включён в набор, так как он требуется многим Fabric-модам.
+            var projects = new[] { "sodium", "lithium", "ferrite-core", "immediatelyfast", "entityculling", "fabric-api" };
+            var downloaded = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var installedCount = 0;
+
+            foreach (var slug in projects)
+            {
+                InstallStatus.Text = $"Поиск совместимой версии: {slug}...";
+                var url = $"{ModrinthApi}/project/{Uri.EscapeDataString(slug)}/version?game_versions=%5B%221.21.1%22%5D&loaders=%5B%22fabric%22%5D";
+                using var response = await Http.GetAsync(url);
+                response.EnsureSuccessStatusCode();
+                using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+                var versions = json.RootElement;
+                if (versions.ValueKind != JsonValueKind.Array || versions.GetArrayLength() == 0)
+                    throw new InvalidOperationException($"Modrinth не нашёл версию {slug}, совместимую с Minecraft 1.21.1 / Fabric.");
+
+                var latest = versions[0];
+                var files = latest.GetProperty("files");
+                JsonElement selected = default;
+                foreach (var file in files.EnumerateArray())
+                {
+                    if (file.TryGetProperty("primary", out var primary) && primary.GetBoolean())
+                    {
+                        selected = file;
+                        break;
+                    }
+                }
+                if (selected.ValueKind == JsonValueKind.Undefined)
+                    selected = files[0];
+
+                var fileName = selected.GetProperty("filename").GetString();
+                var downloadUrl = selected.GetProperty("url").GetString();
+                if (string.IsNullOrWhiteSpace(fileName) || string.IsNullOrWhiteSpace(downloadUrl))
+                    throw new InvalidOperationException($"Modrinth вернул неполные данные для {slug}.");
+
+                if (!downloaded.Add(fileName)) continue;
+                var destination = Path.Combine(modsDirectory, Path.GetFileName(fileName));
+                InstallStatus.Text = $"Скачиваю {fileName}...";
+                using var download = await Http.GetAsync(downloadUrl);
+                download.EnsureSuccessStatusCode();
+                var bytes = await download.Content.ReadAsByteArrayAsync();
+                if (bytes.Length == 0) throw new InvalidOperationException($"Файл {fileName} оказался пустым.");
+
+                BackupIfExists(destination);
+                await File.WriteAllBytesAsync(destination, bytes);
+                installedCount++;
+            }
+
+            InstallStatus.Text = $"Готово! Установлено модов оптимизации: {installedCount}.";
+            MessageBox.Show(
+                $"Готово! Установлено файлов: {installedCount}.\n\nSodium • Lithium • FerriteCore • ImmediatelyFast • EntityCulling • Fabric API\n\nЗапусти профиль Fabric 1.21.1. Для отката удали эти файлы из папки mods — резервные копии останутся рядом.",
+                "БУСТ FPS • УСТАНОВКА ЗАВЕРШЕНА", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            InstallStatus.Text = "Не удалось завершить установку буста FPS.";
+            MessageBox.Show($"Ошибка загрузки или установки:\n{ex.Message}\n\nПроверь подключение к интернету и попробуй ещё раз.", "БУСТ FPS", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        finally
+        {
+            BoostFpsButton.IsEnabled = true;
+        }
     }
 
     // Установка MINE VISUALS с сохранением совместимости с прежней кнопкой.
