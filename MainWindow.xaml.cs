@@ -22,6 +22,8 @@ public partial class MainWindow : Window
             SetGameDirectory(defaultPath);
     }
 
+    private string SelectedGameVersion => (GameVersionComboBox.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Content?.ToString() ?? "1.21.11";
+
     private void SetGameDirectory(string path)
     {
         _gameDirectory = path;
@@ -60,7 +62,7 @@ public partial class MainWindow : Window
             MessageBox.Show("Сначала выбери папку Minecraft.", "Каталог модов", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
-        var window = new ModCatalogWindow(_gameDirectory) { Owner = this };
+        var window = new ModCatalogWindow(_gameDirectory, SelectedGameVersion) { Owner = this };
         window.ShowDialog();
     }
 
@@ -113,7 +115,7 @@ public partial class MainWindow : Window
         if (string.IsNullOrWhiteSpace(_gameDirectory)) return;
 
         var answer = MessageBox.Show(
-            "Будут установлены совместимые версии Sodium, Lithium, FerriteCore, ImmediatelyFast и EntityCulling для Minecraft 1.21.1 / Fabric.\n\nСуществующие файлы с такими именами будут сохранены как резервные копии. Продолжить?",
+            "Будут установлены совместимые версии Sodium, Lithium, FerriteCore, ImmediatelyFast и EntityCulling для Minecraft " + SelectedGameVersion + " / Fabric.\n\nСуществующие файлы с такими именами будут сохранены как резервные копии. Продолжить?",
             "БУСТ FPS • MINE VISUALS", MessageBoxButton.YesNo, MessageBoxImage.Question);
         if (answer != MessageBoxResult.Yes) return;
 
@@ -132,13 +134,14 @@ public partial class MainWindow : Window
             foreach (var slug in projects)
             {
                 InstallStatus.Text = $"Поиск совместимой версии: {slug}...";
-                var url = $"{ModrinthApi}/project/{Uri.EscapeDataString(slug)}/version?game_versions=%5B%221.21.1%22%5D&loaders=%5B%22fabric%22%5D";
+                var gameVersions = Uri.EscapeDataString(JsonSerializer.Serialize(new[] { SelectedGameVersion }));
+                var url = $"{ModrinthApi}/project/{Uri.EscapeDataString(slug)}/version?game_versions={gameVersions}&loaders=%5B%22fabric%22%5D";
                 using var response = await Http.GetAsync(url);
                 response.EnsureSuccessStatusCode();
                 using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
                 var versions = json.RootElement;
                 if (versions.ValueKind != JsonValueKind.Array || versions.GetArrayLength() == 0)
-                    throw new InvalidOperationException($"Modrinth не нашёл версию {slug}, совместимую с Minecraft 1.21.1 / Fabric.");
+                    throw new InvalidOperationException($"Modrinth не нашёл версию {slug}, совместимую с Minecraft {SelectedGameVersion} / Fabric.");
 
                 var latest = versions[0];
                 var files = latest.GetProperty("files");
@@ -416,7 +419,7 @@ public partial class MainWindow : Window
                 });
             }
 
-            InstallStatus.Text = "Открываю Minecraft Launcher. Выбери профиль Fabric 1.21.1 и нажми «Играть».";
+            InstallStatus.Text = $"Открываю Minecraft Launcher. Выбери профиль Fabric {SelectedGameVersion} и нажми «Играть».";
         }
         catch (Exception ex)
         {
