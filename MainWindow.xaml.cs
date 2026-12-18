@@ -28,14 +28,13 @@ public partial class MainWindow : Window
 
     private void ChooseFolder_Click(object sender, RoutedEventArgs e)
     {
-        using var dialog = new System.Windows.Forms.FolderBrowserDialog
+        var dialog = new OpenFolderDialog
         {
-            Description = "Выбери папку .minecraft",
-            UseDescriptionForTitle = true,
-            ShowNewFolderButton = false
+            Title = "Выбери папку .minecraft",
+            Multiselect = false
         };
-        if (dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
-            SetGameDirectory(dialog.SelectedPath);
+        if (dialog.ShowDialog(this) == true)
+            SetGameDirectory(dialog.FolderName);
     }
 
     private void InstallJar_Click(object sender, RoutedEventArgs e)
